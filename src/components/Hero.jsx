@@ -88,7 +88,7 @@ export default function Hero() {
           <div className="lg:col-span-6 relative px-1 sm:px-3">
             <div className="relative rounded-3xl overflow-hidden shadow-elevated border-4 border-white bg-forest-900 aspect-[16/10]">
               <img
-                src="/images/hero-field.jpg"
+                src={`${import.meta.env.BASE_URL}images/hero-field.jpg`}
                 alt="Sunlit green crop rows across fertile farmland"
                 className="w-full h-full object-cover object-center"
               />

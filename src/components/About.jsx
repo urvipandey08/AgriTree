@@ -59,7 +59,7 @@ export default function About() {
           <div className="lg:col-span-6 relative">
             <div className="relative rounded-3xl overflow-hidden shadow-elevated border border-ivory-border bg-ivory">
               <img
-                src="/images/soil-about.jpg"
+                src={`${import.meta.env.BASE_URL}images/soil-about.jpg`}
                 alt={t('sections.aboutImgAlt')}
                 className="w-full h-[300px] sm:h-[360px] object-cover"
               />

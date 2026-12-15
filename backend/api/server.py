@@ -1,9 +1,10 @@
 """FastAPI server exposing AgriTree ML predictions, evaluation metrics, and XAI data."""
 
 import json
+import os
 import sys
 from pathlib import Path
-from typing import Literal
+from typing import List, Literal
 
 import joblib
 import pandas as pd
@@ -35,6 +36,25 @@ from ml.prediction import (  # noqa: E402
     predict_crop_with_explanation,
 )
 
+DEFAULT_FRONTEND_ORIGINS = (
+    "https://urvipandey08.github.io,"
+    "http://localhost:5173,"
+    "http://127.0.0.1:5173"
+)
+
+
+def _parse_allowed_origins() -> List[str]:
+    raw = os.getenv("FRONTEND_ORIGINS", DEFAULT_FRONTEND_ORIGINS)
+    origins: List[str] = []
+    for entry in raw.split(","):
+        cleaned = entry.strip().rstrip("/")
+        if cleaned and cleaned != "*":
+            origins.append(cleaned)
+    return origins or ["https://urvipandey08.github.io"]
+
+
+ALLOWED_ORIGINS = _parse_allowed_origins()
+
 app = FastAPI(
     title="AgriTree Explainable Crop Recommendation API",
     version="1.0.0",
@@ -42,10 +62,10 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=ALLOWED_ORIGINS,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type"],
 )
 
 

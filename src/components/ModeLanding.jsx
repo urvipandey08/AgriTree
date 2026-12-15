@@ -67,7 +67,7 @@ export default function ModeLanding({ onSelectMode }) {
             <div>
               <div className="relative h-36 sm:h-40 overflow-hidden bg-forest-900">
                 <img
-                  src="/images/hero-field.jpg"
+                  src={`${import.meta.env.BASE_URL}images/hero-field.jpg`}
                   alt={t('landing.farmerImgAlt')}
                   className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                 />
