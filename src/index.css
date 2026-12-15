@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  html[lang='hi'] body {
+    line-height: 1.65;
+  }
+
+  body {
+    background-color: #F7F8F1;
+    color: #202B24;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  span,
+  label,
+  li,
+  td,
+  th,
+  div,
+  section,
+  article,
+  header,
+  footer,
+  main {
+    cursor: default;
+  }
+
+  input,
+  textarea,
+  [contenteditable='true'] {
+    cursor: text;
+  }
+
+  a,
+  a *,
+  button,
+  button *,
+  select,
+  summary,
+  [role='button'],
+  [role='button'] * {
+    cursor: pointer;
+  }
+
+  input:disabled,
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@layer utilities {
+  .glass-nav {
+    background: rgba(247, 248, 241, 0.9);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .card-hover {
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.22s ease;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 32px -12px rgba(23, 75, 53, 0.12);
+  }
+}
+
+/* Custom subtle scroll-reveal */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-section {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-float-slow,
+  .animate-float-delayed {
+    animation: none !important;
+  }
+}
